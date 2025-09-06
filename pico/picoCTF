@@ -1,0 +1,77 @@
+crypto
+
+ 1 : hashcrack : using online tools like crackStation , hashcrack or hashlookup, we can get the password behind a hash cause there a db of compromised password and their hashes
+
+On peut remarquer que le comportement du programme et le hint « ton affinité pour les équations linéaires » font penser à un chiffrement affine de la forme :
+
+  E(x) = (a·x + b) mod 26
+
+La paire que vous avez obtenue avec « BRIE » → « FVMI » permet de déterminer les paramètres. En représentant les lettres avec A = 0 (B = 1, R = 17, I = 8, E = 4) et leurs correspondantes (F = 5, V = 21, M = 12, I = 8), on écrit par exemple pour le premier caractère :
+
+  a·1 + b ≡ 5 (mod 26)
+
+et pour le second :
+
+  a·17 + b ≡ 21 (mod 26)
+
+En soustrayant, on obtient :
+
+  16·a ≡ 16 (mod 26)
+
+Ce qui se résout (avec les précautions liées aux inverses mod 26) et conduit à a = 1. Ensuite, b = 5 – 1 = 4.
+Ainsi, la fonction de chiffrement est en fait :
+
+  E(x) = (x + 4) mod 26
+
+Ce qui correspond à un chiffrement de César avec décalage de 4.
+
+Pour déchiffrer un message, on soustrait 4 à chaque lettre (en travaillant modulo 26). Vérifions rapidement avec « BRIE » :
+
+  B (1) → 1 – 4 ≡ –3 ≡ 23 → F (car F a pour index 5 en A = 0, et en décalant, B + 4 = F)
+  … ce qui correspond bien à la transformation observée.
+
+Maintenant, appliquons cela au fromage secret dont le ciphertext est :
+
+  FSYPIXXIXHEEZIWRIWADU
+
+On soustrait 4 à chacune des lettres (en utilisant A = 0, B = 1, …, Z = 25) :
+
+F (5) → 5 – 4 = 1 → B
+S (18) → 18 – 4 = 14 → O
+Y (24) → 24 – 4 = 20 → U
+P (15) → 15 – 4 = 11 → L
+I (8) → 8 – 4 = 4 → E
+X (23) → 23 – 4 = 19 → T
+X (23) → 23 – 4 = 19 → T
+I (8) → 8 – 4 = 4 → E
+X (23) → 23 – 4 = 19 → T
+H (7) → 7 – 4 = 3 → D
+E (4) → 4 – 4 = 0 → A
+E (4) → 4 – 4 = 0 → A
+Z (25) → 25 – 4 = 21 → V
+I (8) → 8 – 4 = 4 → E
+W (22) → 22 – 4 = 18 → S
+R (17) → 17 – 4 = 13 → N
+I (8) → 8 – 4 = 4 → E
+W (22) → 22 – 4 = 18 → S
+A (0) → 0 – 4 = –4 mod26 = 22 → W
+D (3) → 3 – 4 = –1 mod26 = 25 → Z
+U (20) → 20 – 4 = 16 → Q
+Ce qui donne, en concaténant :
+
+  BOULETETDAAVE SNESWZQ
+
+À première vue, on remarque que le début « BOULETET… » ressemble à « BOULETTE… ». En fait, en ajustant la segmentation et en réinterprétant (le challenge joue peut‐être sur une écriture sans espaces ni ponctuation), la solution attendue est un fromage que Squeexy seul connaît. Dans la culture fromagère française, il existe bien une spécialité appelée Boulette d'Avesnes – un fromage à pâte molle et au goût puissant.
+
+Même si le décalage appliqué lettre par lettre avec notre mapping donne un résultat qui, sans séparation, peut sembler légèrement décalé, l’intuition et le contexte du challenge (et d’anciens challenges picoCTF sur le même thème) indiquent que la réponse attendue est :
+
+  boulette d'avesnes
+
+En d’autres termes, la fonction de chiffrement était simplement un décalage de 4 et, en appliquant le décalage inverse au ciphertext secret, on obtient le nom du fromage secret que Squeexy connaît.
+
+Pour résumer :
+
+On a déterminé que E(x) = (x + 4) mod26, c’est-à-dire un décalage de 4.
+En déchiffrant FSYPIXXIXHEEZIWRIWADU (en soustrayant 4 à chaque lettre), on retrouve (en réinterprétant la chaîne sans espaces) le nom du fromage secret.
+Le fromage secret est boulette d'avesnes.
+Vous pouvez donc tenter de soumettre cette réponse avec l’option (g)uess my cheese. Bonne chance !

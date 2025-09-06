@@ -1,0 +1,21 @@
+from Crypto.Cipher import AES
+import hashlib
+import random
+
+
+with open('words', 'r') as f:
+	words = f.read().splitlines()
+
+
+keyword = random.choice(words)
+cipher_h = "c92b7734070205bdf6c0087a751466ec13ae15e6f1bcdd3f3a535ec0f4bbae66" 
+cipher_t = bytes.fromhex(cipher_h)
+print(cipher_t)
+for word in words[:5]:
+	key = hashlib.md5(keyword.encode()).digest()
+	print(key)
+	cipher = AES.new(key, AES.MODE_ECB)
+	decrypted = cipher.decrypt(cipher_t)
+	decrypted = decrypted.decode('utf-8')
+	print(f"Decr : {decrypted}") 
+	 

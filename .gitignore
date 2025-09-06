@@ -1,0 +1,12 @@
+# Ignorer l'environnement virtuel
+crytoEnv/
+
+# Fichiers temporaires / compilés
+*.o
+*.out
+*.pyc
+__pycache__/
+
+# Fichiers d'éditeur
+.DS_Store
+.vscode/
